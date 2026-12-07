@@ -15,6 +15,6 @@
     "yaml": "2.9.0"
   },
   "devDependencies": {
-    "release-please": "17.6.0"
+    "release-please": "17.12.0"
   }
 }
