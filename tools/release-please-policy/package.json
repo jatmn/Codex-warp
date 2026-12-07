@@ -16,5 +16,8 @@
   },
   "devDependencies": {
     "release-please": "17.6.0"
+  },
+  "overrides": {
+    "glob": "14.0.6"
   }
 }
