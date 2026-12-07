@@ -26,7 +26,7 @@
     "createGitHubAppAction": "64ab729a6294000f5aa4a4bc0b73d1f32bc45510",
     "rustToolchain": "4be7066ada62dd38de10e7b70166bc74ed198c30",
     "rustCache": "d1527c8f67ef9af357290475d4af4b0fab8f12e0",
-    "installAction": "ab49d3c64680143e184118bed66a46419fc15519",
+    "installAction": "43dc658ea8a4fa76c68a84c0acd17c34169b6e2a",
     "auditCheck": "69366f33c96575abad1ee0dba8212993eecbe998",
     "typos": "530a344fe896d73d3051f14d9985d10463c95fba",
     "setupNasm": "72793074d3c8cdda771dba85f6deafe00623038b",
