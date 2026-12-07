@@ -34,15 +34,17 @@ Changing either requires a new source and supply-chain review.
 ## glob 14.0.6 override
 
 `npm audit --audit-level=moderate` fails on GHSA-c6wh-w8c3-cv3g because
-`code-suggester` 5.0.1, a dev dependency of pinned `release-please` 17.6.0,
-declares `glob` ^7.1.6. The published `code-suggester` 5.0.1 build does not
-import `glob`. `release-please` stays 17.6.0 so the harness still matches
-pinned `release-please-action` v5.0.0, and the reviewed `yargs` 17.7.3
-integrity is unchanged.
+pinned `release-please` 17.6.0 depends on `code-suggester` 5.0.1, and that
+package declares `glob` ^7.1.6. `code-suggester` is transitive through the
+harness's `release-please` dev dependency. `release-please` lists it under
+`dependencies`, not as its own dev dependency. The published
+`code-suggester` 5.0.1 build does not import `glob`. `release-please` stays
+17.6.0 so the harness still matches pinned `release-please-action` v5.0.0,
+and the reviewed `yargs` 17.7.3 integrity is unchanged.
 
 The package override installs `glob` 14.0.6, the first patched release for
 that advisory. Credential-adjacent jobs still install with `--omit=dev`, so
-this dev-only package is not present there.
+this transitive dev dependency is not present there.
 
 ## AJV advisory
 
