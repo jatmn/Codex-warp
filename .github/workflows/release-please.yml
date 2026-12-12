@@ -129,7 +129,7 @@ jobs:
         run: bash scripts/create-missing-official-draft.sh
       - id: release
         if: steps.missing-draft.outputs.created != 'true'
-        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        uses: googleapis/release-please-action@21a2b05a5faf3c5fea4996318c611f7d506ce848 # v5.0.1
         with:
           token: ${{ steps.app-token.outputs.token }}
           target-branch: main
@@ -138,7 +138,7 @@ jobs:
           skip-github-pull-request: true
       - id: release-pr
         if: steps.missing-draft.outputs.created != 'true' && steps.release.outputs.releases_created != 'true' && needs.gate.outputs.releasable == 'true'
-        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        uses: googleapis/release-please-action@21a2b05a5faf3c5fea4996318c611f7d506ce848 # v5.0.1
         with:
           token: ${{ steps.app-token.outputs.token }}
           target-branch: main
