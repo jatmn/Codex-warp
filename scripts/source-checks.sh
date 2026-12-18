@@ -49,25 +49,10 @@ if ! bash scripts/language-policy-check.sh; then
   fail=1
 fi
 
-if command -v node >/dev/null 2>&1; then
-  while IFS= read -r js; do
-    [ -n "$js" ] || continue
-    if ! node --check "$js"; then
-      fail=1
-    fi
-  done < <(git ls-files '*.js' '*.mjs')
-
-  if ! node --test scripts/pullfrog-command-check.test.js; then
-    fail=1
-  fi
-
+if command -v bun >/dev/null 2>&1; then
   if ! bun install --cwd tools/eslint --frozen-lockfile --ignore-scripts; then
     fail=1
   elif ! bash tools/eslint-web-selftest.sh; then
-    fail=1
-  fi
-
-  if ! bash scripts/release-please-policy-harness.sh; then
     fail=1
   fi
 
@@ -84,6 +69,26 @@ if command -v node >/dev/null 2>&1; then
   fi
 
   if ! bun scripts/webui_analytics_chart_visibility_harness.js; then
+    fail=1
+  fi
+else
+  echo 'source-checks: Bun is required for Web UI checks' >&2
+  fail=1
+fi
+
+if command -v node >/dev/null 2>&1; then
+  while IFS= read -r js; do
+    [ -n "$js" ] || continue
+    if ! node --check "$js"; then
+      fail=1
+    fi
+  done < <(git ls-files '*.js' '*.mjs')
+
+  if ! node --test scripts/pullfrog-command-check.test.js; then
+    fail=1
+  fi
+
+  if ! bash scripts/release-please-policy-harness.sh; then
     fail=1
   fi
 

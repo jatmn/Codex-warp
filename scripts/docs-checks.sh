@@ -31,8 +31,11 @@ if [ "$trailing_whitespace" -ne 0 ]; then
   fail=1
 fi
 
-if [ "$(bun --version)" != "1.5.0" ]; then
-  echo "docs-checks: Bun 1.5.0 is required for docs prose checks" >&2
+if ! command -v bun >/dev/null 2>&1 || ! bun --no-install -e '
+  const pin = require("./tools/eslint/package.json").packageManager;
+  if (pin !== "bun@" + Bun.version) throw Error("Expected " + pin);
+'; then
+  echo "docs-checks: install the Bun version pinned in tools/eslint/package.json" >&2
   fail=1
 elif ! bun scripts/docs_prose_check.js "${docs_files[@]}"; then
   fail=1
