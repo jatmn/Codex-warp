@@ -1,6 +1,7 @@
 {
   "name": "codex-warp-eslint-host",
   "private": true,
+  "packageManager": "bun@1.5.0",
   "type": "module",
   "description": "Host-only ESLint pin for Codex Warp browser JavaScript. Not embedded in the Web UI.",
   "devDependencies": {

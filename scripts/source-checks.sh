@@ -61,7 +61,7 @@ if command -v node >/dev/null 2>&1; then
     fail=1
   fi
 
-  if ! npm ci --ignore-scripts --no-audit --no-fund --prefix tools/eslint; then
+  if ! bun install --cwd tools/eslint --frozen-lockfile --ignore-scripts; then
     fail=1
   elif ! bash tools/eslint-web-selftest.sh; then
     fail=1
@@ -71,19 +71,19 @@ if command -v node >/dev/null 2>&1; then
     fail=1
   fi
 
-  if ! node scripts/webui_chart_harness.js; then
+  if ! bun scripts/webui_chart_harness.js; then
     fail=1
   fi
 
-  if ! node scripts/webui_analytics_filters_harness.js; then
+  if ! bun scripts/webui_analytics_filters_harness.js; then
     fail=1
   fi
 
-  if ! node scripts/webui_state_harness.js; then
+  if ! bun scripts/webui_state_harness.js; then
     fail=1
   fi
 
-  if ! node scripts/webui_analytics_chart_visibility_harness.js; then
+  if ! bun scripts/webui_analytics_chart_visibility_harness.js; then
     fail=1
   fi
 
