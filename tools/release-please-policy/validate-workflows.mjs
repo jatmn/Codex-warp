@@ -41,6 +41,7 @@ assert.equal(
 const allowedActions = new Map([
   ['actions/checkout', tooling.actions.checkout],
   ['actions/setup-node', tooling.actions.setupNode],
+  ['oven-sh/setup-bun', tooling.actions.setupBun],
   ['actions/upload-artifact', tooling.actions.uploadArtifact],
   ['actions/download-artifact', tooling.actions.downloadArtifact],
   ['actions/attest', tooling.actions.attest],
@@ -101,6 +102,11 @@ for (const file of workflowFiles) {
     const match = object.uses.match(/^([^@]+)@([0-9a-f]{40})$/);
     assert.ok(match, `${file} has a non-immutable Action reference: ${object.uses}`);
     assert.equal(allowedActions.get(match[1]), match[2], `${file} has an unreviewed Action pin: ${object.uses}`);
+    if (match[1] === 'oven-sh/setup-bun') {
+      assert.equal(file, '.github/workflows/ci.yml', 'Bun is only approved for source checks');
+      const host = JSON.parse(read('tools/eslint/package.json'));
+      assert.equal(`bun@${object.with['bun-version']}`, host.packageManager, 'CI must use the host Bun pin');
+    }
   });
 }
 
