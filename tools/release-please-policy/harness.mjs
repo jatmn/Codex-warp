@@ -13,13 +13,13 @@ const root = path.resolve(here, '../..');
 const releasePlease = require('release-please');
 assert.equal(
   releasePlease.VERSION,
-  '17.6.0',
+  '17.13.1',
   'the harness must run the release-please version embedded by the pinned action'
 );
 
 // These three seams are intentionally pinned compatibility dependencies. The
 // public index does not expose the parser, Version, or default notes builder in
-// release-please 17.6.0; an upgrade must fail until these imports are reviewed.
+// release-please 17.13.1; an upgrade must fail until these imports are reviewed.
 const {parseConventionalCommits} = require('release-please/build/src/commit.js');
 const {Version} = require('release-please/build/src/version.js');
 const {DefaultVersioningStrategy} = require(
@@ -75,7 +75,7 @@ if (process.argv[2] === '--release-trigger') {
   assert.deepEqual(
     vendoredSchema,
     releasePlease.configSchema,
-    'vendored config schema drifted from release-please 17.6.0'
+    'vendored config schema drifted from release-please 17.13.1'
   );
   const ajv = new Ajv({allErrors: true, strict: false});
   addFormats(ajv);

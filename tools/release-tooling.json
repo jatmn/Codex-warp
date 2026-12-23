@@ -3,13 +3,13 @@
   "rust": "1.98.0",
   "node": "24.20.0",
   "releasePleaseAction": {
-    "version": "5.0.0",
-    "commit": "45996ed1f6d02564a971a2fa1b5860e934307cf7"
+    "version": "5.0.4",
+    "commit": "27f1e904f8f8f51ba798e71484ab92895a74d0dc"
   },
   "releasePlease": {
-    "version": "17.6.0",
-    "commit": "712fcf01effd08d7b0e7b1fd3861f2cb388bc8d1",
-    "configSchemaSha256": "82ae5d0a805cd3e4c437ce7a4d3eae1e3db51706ad414c624cc749ca02e7c1c5"
+    "version": "17.13.1",
+    "commit": "709df69c70609f7125b44a868e6a0298f512f054",
+    "configSchemaSha256": "721bc363c2e56d2385ee3b2b5357f4ec4efcf2bc1580a89be0eaaf33d9866ccf"
   },
   "dist": {
     "version": "0.32.0",
@@ -19,6 +19,7 @@
   "actions": {
     "checkout": "3d3c42e5aac5ba805825da76410c181273ba90b1",
     "setupNode": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+    "setupBun": "0c5077e51419868618aeaa5fe8019c62421857d6",
     "uploadArtifact": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
     "downloadArtifact": "9000827ccba6bdab643e8b6fd33ac0654aef8333",
     "attest": "1e69f48acb82d1966a394da916b4c1698aa569d6",
@@ -30,7 +31,6 @@
     "auditCheck": "69366f33c96575abad1ee0dba8212993eecbe998",
     "typos": "530a344fe896d73d3051f14d9985d10463c95fba",
     "setupNasm": "72793074d3c8cdda771dba85f6deafe00623038b",
-    "cache": "55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-    "pullfrog": "9f8b98f6db0a4ef403ee5f0698eb0387b70730c9"
+    "cache": "55cc8345863c7cc4c66a329aec7e433d2d1c52a9"
   }
 }

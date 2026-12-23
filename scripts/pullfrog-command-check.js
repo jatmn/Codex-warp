@@ -3,8 +3,6 @@ import { appendFileSync, readFileSync } from 'node:fs';
 const OWNER = 'jatmn';
 const OWNER_ID = 12479882;
 const REPOSITORY = 'jatmn/Codex-warp';
-// Keep aligned with the action bootstrap in .github/workflows/pullfrog.yml.
-const PULLFROG_VERSION = '0.1.160';
 const MAX_PAYLOAD_BYTES = 64 * 1024;
 
 if (process.env.GITHUB_EVENT_NAME !== 'issue_comment' ||
@@ -26,6 +24,10 @@ const command = /^ {0,3}@pullfrog[ \t]+([^\r\n]+)$/i.exec(firstLine);
 const instruction = command?.[1].trimStart() ?? '';
 if (!/^[\p{L}\p{N}]/u.test(instruction)) process.exit(0);
 
+// Dependabot updates the action pin and its version comment, but not this file.
+const workflow = readFileSync(new URL('../.github/workflows/pullfrog.yml', import.meta.url), 'utf8');
+const [, version] = /pullfrog\/pullfrog@[0-9a-f]{40} # v(\d+\.\d+\.\d+)$/m.exec(workflow);
+
 const number = event.issue?.number;
 const commentId = comment.id;
 if (!Number.isSafeInteger(number) || number <= 0 ||
@@ -36,7 +38,7 @@ const isPr = Boolean(event.issue.pull_request);
 const url = `https://github.com/${REPOSITORY}/${isPr ? 'pull' : 'issues'}/${number}#issuecomment-${commentId}`;
 const payload = {
   '~pullfrog': true,
-  version: PULLFROG_VERSION,
+  version,
   triggerer: OWNER,
   prompt: `The repository owner issued this command in ${REPOSITORY}:\n${comment.body}\n\n` +
     `Read the current linked issue or PR and repository before acting. ` +

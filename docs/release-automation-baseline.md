@@ -31,10 +31,10 @@ Existing workflows were CI, Mutants, Supply Chain, and Dependabot Updates.
 The machine-readable authority is `tools/release-tooling.json`; downloaded dist
 archive digests are in `tools/dist-tool-digests.sha256`.
 
-- Release Please Action 5.0.0 at
-  `45996ed1f6d02564a971a2fa1b5860e934307cf7`
-- Embedded Release Please 17.6.0 at
-  `712fcf01effd08d7b0e7b1fd3861f2cb388bc8d1`
+- Release Please Action 5.0.4 at
+  `27f1e904f8f8f51ba798e71484ab92895a74d0dc`
+- Embedded Release Please 17.13.1 at
+  `709df69c70609f7125b44a868e6a0298f512f054`
 - dist 0.32.0 at `6886366640dd4da83d33ba55cc04aa58423cbad2`
 - Node.js 24.20.0 LTS
 - Rust 1.98.0

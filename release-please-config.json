@@ -1,5 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/712fcf01effd08d7b0e7b1fd3861f2cb388bc8d1/schemas/config.json",
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/709df69c70609f7125b44a868e6a0298f512f054/schemas/config.json",
   "release-type": "rust",
   "bootstrap-sha": "023d4a2e70a069fdfa4053f7f5d724f42329d63e",
   "include-component-in-tag": false,
