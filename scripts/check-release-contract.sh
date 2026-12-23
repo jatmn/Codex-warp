@@ -50,12 +50,17 @@ validate_archive() {
     fi
     sed -e "s#^$basename/##" -e '/^$/d' "$list" >"$temp/logical.txt"
   else
-    unzip -Z1 "$archive" >"$list"
     mkdir "$temp/zip"
     if [ "${RUNNER_OS:-}" = Windows ]; then
       if command -v powershell.exe >/dev/null && command -v cygpath >/dev/null; then
         windows_archive="$(cygpath -w "$archive")"
         windows_destination="$(cygpath -w "$temp/zip")"
+        # Git for Windows does not guarantee unzip, so PowerShell lists the entries too.
+        CODEX_WARP_ARCHIVE_PATH="$windows_archive" \
+          MSYS2_ARG_CONV_EXCL='*' \
+          powershell.exe -NoLogo -NoProfile -NonInteractive -Command \
+          '$ErrorActionPreference = "Stop"; Add-Type -AssemblyName System.IO.Compression.FileSystem; [IO.Compression.ZipFile]::OpenRead($env:CODEX_WARP_ARCHIVE_PATH).Entries.FullName' |
+          tr -d '\r' >"$list"
         CODEX_WARP_ARCHIVE_PATH="$windows_archive" \
           CODEX_WARP_ARCHIVE_DESTINATION="$windows_destination" \
           MSYS2_ARG_CONV_EXCL='*' \
@@ -64,9 +69,11 @@ validate_archive() {
           >/dev/null
       else
         command -v 7z >/dev/null || die 'PowerShell or 7z is required to validate Windows archives'
+        unzip -Z1 "$archive" >"$list"
         7z x -bd -y "-o$temp/zip" "$archive" >/dev/null
       fi
     else
+      unzip -Z1 "$archive" >"$list"
       unzip -qq "$archive" -d "$temp/zip"
     fi
     payload="$temp/zip"

@@ -58,9 +58,20 @@ ln -s "$root/scripts/test-fixtures/windows-cygpath.sh" "$windows_bin/cygpath"
 ln -s "$root/scripts/test-fixtures/windows-jq.sh" "$windows_bin/jq"
 ln -s "$root/scripts/test-fixtures/windows-powershell.sh" "$windows_bin/powershell.exe"
 ln -s "$root/scripts/test-fixtures/windows-unzip.sh" "$windows_bin/unzip"
-JQ_REAL="$(command -v jq)" UNZIP_REAL="$(command -v unzip)" \
-  PATH="$windows_bin:$PATH" RUNNER_OS=Windows SKIP_VERSION_SMOKE=1 \
-  bash scripts/check-release-contract.sh archive "$tmp/$windows_name.zip" x86_64-pc-windows-msvc "$root" "$version" >/dev/null
+check_windows_archive() {
+  JQ_REAL="$(command -v jq)" UNZIP_REAL="$(command -v unzip)" \
+    PATH="$windows_bin:$PATH" RUNNER_OS=Windows SKIP_VERSION_SMOKE=1 \
+    bash scripts/check-release-contract.sh archive "$tmp/$windows_name.zip" x86_64-pc-windows-msvc "$root" "$version"
+}
+check_windows_archive >/dev/null
+cp README.md "$tmp/unexpected.txt"
+(cd "$tmp" && 7z a -bd -tzip "$tmp/$windows_name.zip" unexpected.txt >/dev/null)
+if check_windows_archive >/dev/null 2>"$tmp/windows-unexpected.txt" ||
+   ! grep -F 'unexpected archive entry: unexpected.txt' "$tmp/windows-unexpected.txt" >/dev/null; then
+  echo 'check-release-contract-harness: Windows listing missed an unexpected archive file' >&2
+  cat "$tmp/windows-unexpected.txt" >&2
+  exit 1
+fi
 
 cp README.md "$tmp/$archive_name/unexpected.txt"
 mkdir "$tmp/invalid"
