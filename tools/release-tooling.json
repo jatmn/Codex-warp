@@ -3,13 +3,13 @@
   "rust": "1.98.0",
   "node": "24.20.0",
   "releasePleaseAction": {
-    "version": "5.0.0",
-    "commit": "45996ed1f6d02564a971a2fa1b5860e934307cf7"
+    "version": "5.0.4",
+    "commit": "27f1e904f8f8f51ba798e71484ab92895a74d0dc"
   },
   "releasePlease": {
-    "version": "17.6.0",
-    "commit": "712fcf01effd08d7b0e7b1fd3861f2cb388bc8d1",
-    "configSchemaSha256": "82ae5d0a805cd3e4c437ce7a4d3eae1e3db51706ad414c624cc749ca02e7c1c5"
+    "version": "17.13.1",
+    "commit": "709df69c70609f7125b44a868e6a0298f512f054",
+    "configSchemaSha256": "721bc363c2e56d2385ee3b2b5357f4ec4efcf2bc1580a89be0eaaf33d9866ccf"
   },
   "dist": {
     "version": "0.32.0",

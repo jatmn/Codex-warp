@@ -31,38 +31,15 @@ dependencies or executable artifacts. The protected job rejects a changed
 The exact yargs version and integrity are asserted by the offline policy tests.
 Changing either requires a new source and supply-chain review.
 
-## glob 14.0.6 override
-
-`npm audit --audit-level=moderate` fails on GHSA-c6wh-w8c3-cv3g because
-pinned `release-please` 17.6.0 depends on `code-suggester` 5.0.1, and that
-package declares `glob` ^7.1.6. `code-suggester` is transitive through the
-harness's `release-please` dev dependency. `release-please` lists it under
-`dependencies`, not as its own dev dependency. The published
-`code-suggester` 5.0.1 build does not import `glob`. `release-please` stays
-17.6.0 so the harness still matches pinned `release-please-action` v5.0.0,
-and the reviewed `yargs` 17.7.3 integrity is unchanged.
-
-The package override installs `glob` 14.0.6, the first patched release for
-that advisory. Credential-adjacent jobs still install with `--omit=dev`, so
-this transitive dev dependency is not present there.
-
 ## Release planner transitive packages
 
-The Node 24.20.0 harness keeps Release Please 17.6.0 aligned with the
-pinned action. Its HTML parser uses css-select 5.2.2, whose declared
-css-what range stops before the fixes in 8.1.0. A scoped override selects
-8.1.0 for that parser. It also selects domutils 4.1.2 because css-select
-5.2.2 accepts only domutils 3, which has no patched release for
-GHSA-42h4-gpjh-8xhf and the five advisories published with it. That moves the
-parser's own dom-serializer, domhandler, domelementtype and entities copies to
-their matching majors. Revisit both overrides when the planner's dependency
-chain can resolve a patched version directly. Check the CommonJS parser
-under the pinned Node version and run the release eligibility fixtures.
-
-The lock also updates both semver lines to 5.7.3 and 7.8.6 within their
-declared ranges. All of these updates are confined to the development tree.
-Keep the moderate audit threshold and verify a clean install with and
-without dev dependencies when updating these pins.
+The Node 24.20.0 harness keeps Release Please 17.13.1 aligned with the version
+embedded in the pinned action v5.0.4. That release resolves patched css-what,
+domutils and semver versions directly and no longer depends on
+`code-suggester` or `glob`, so the lock needs no overrides. All of these
+packages are confined to the development tree. Keep the moderate audit
+threshold, run the release eligibility fixtures and verify a clean install
+with and without dev dependencies when updating these pins.
 
 ## AJV advisory
 
