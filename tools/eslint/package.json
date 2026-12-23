@@ -1,11 +1,11 @@
 {
   "name": "codex-warp-eslint-host",
   "private": true,
+  "packageManager": "bun@1.5.0",
   "type": "module",
-  "description": "Host-only ESLint pin for Codex Warp browser JavaScript. Not embedded in the Web UI.",
+  "description": "Host-only rules and globals for Bun lint on Codex Warp browser JavaScript.",
   "devDependencies": {
     "@eslint/js": "10.0.1",
-    "eslint": "10.15.0",
     "globals": "17.12.0"
   }
 }

@@ -31,6 +31,9 @@ function run(event, overrides = {}) {
 }
 
 test('owner PR and issue commands preserve identity and instruction without output injection', () => {
+  const workflow = readFileSync(new URL('../.github/workflows/pullfrog.yml', import.meta.url), 'utf8');
+  const pins = workflow.match(/pullfrog\/pullfrog@.*/g);
+  assert.equal(pins?.length, 2);
   for (const isPr of [true, false]) {
     const event = structuredClone(EVENT);
     if (!isPr) Reflect.deleteProperty(event.issue, 'pull_request');
@@ -42,7 +45,7 @@ test('owner PR and issue commands preserve identity and instruction without outp
     assert.equal(lines[1], 'authorized=true');
     const payload = JSON.parse(lines[0].slice('payload='.length));
     assert.equal(payload['~pullfrog'], true);
-    assert.equal(payload.version, '0.1.160');
+    for (const pin of pins) assert.equal(pin.split(' # v')[1], payload.version);
     assert.equal(payload.triggerer, 'jatmn');
     assert.equal(payload.event.authorPermission, 'admin');
     assert.equal(payload.event.issue_number, 7);

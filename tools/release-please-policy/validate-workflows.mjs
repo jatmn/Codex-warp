@@ -41,6 +41,7 @@ assert.equal(
 const allowedActions = new Map([
   ['actions/checkout', tooling.actions.checkout],
   ['actions/setup-node', tooling.actions.setupNode],
+  ['oven-sh/setup-bun', tooling.actions.setupBun],
   ['actions/upload-artifact', tooling.actions.uploadArtifact],
   ['actions/download-artifact', tooling.actions.downloadArtifact],
   ['actions/attest', tooling.actions.attest],
@@ -54,7 +55,6 @@ const allowedActions = new Map([
   ['crate-ci/typos', tooling.actions.typos],
   ['ilammy/setup-nasm', tooling.actions.setupNasm],
   ['actions/cache', tooling.actions.cache],
-  ['pullfrog/pullfrog', tooling.actions.pullfrog],
 ]);
 
 for (const file of workflowFiles) {
@@ -100,7 +100,17 @@ for (const file of workflowFiles) {
     if (typeof object.uses !== 'string' || object.uses.startsWith('./')) return;
     const match = object.uses.match(/^([^@]+)@([0-9a-f]{40})$/);
     assert.ok(match, `${file} has a non-immutable Action reference: ${object.uses}`);
+    if (match[1] === 'pullfrog/pullfrog') {
+      // Dependabot maintains this pin. A second copy here would reject every update.
+      assert.equal(file, '.github/workflows/pullfrog.yml', 'Pullfrog is only approved for its own workflow');
+      return;
+    }
     assert.equal(allowedActions.get(match[1]), match[2], `${file} has an unreviewed Action pin: ${object.uses}`);
+    if (match[1] === 'oven-sh/setup-bun') {
+      assert.equal(file, '.github/workflows/ci.yml', 'Bun is only approved for source checks');
+      const host = JSON.parse(read('tools/eslint/package.json'));
+      assert.equal(`bun@${object.with['bun-version']}`, host.packageManager, 'CI must use the host Bun pin');
+    }
   });
 }
 
