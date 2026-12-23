@@ -3,13 +3,11 @@
  * Paths are relative to the repository root.
  */
 import js from "@eslint/js";
-import { defineConfig } from "eslint/config";
 import globals from "globals";
 
-export default defineConfig([
+export default [
     {
         files: ["src/webui_static/**/*.js"],
-        extends: [js.configs.recommended],
         languageOptions: {
             ecmaVersion: 2022,
             sourceType: "script",
@@ -21,6 +19,7 @@ export default defineConfig([
             },
         },
         rules: {
+            ...js.configs.recommended.rules,
             // Existing pages assign let data = null before a try that always
             // replaces it, and theme-bootstrap.js catches storage errors it
             // does not read.
@@ -30,4 +29,4 @@ export default defineConfig([
             }],
         },
     },
-]);
+];
