@@ -46,6 +46,24 @@ The package override installs `glob` 14.0.6, the first patched release for
 that advisory. Credential-adjacent jobs still install with `--omit=dev`, so
 this transitive dev dependency is not present there.
 
+## Release planner transitive packages
+
+The Node 24.20.0 harness keeps Release Please 17.6.0 aligned with the
+pinned action. Its HTML parser uses css-select 5.2.2, whose declared
+css-what range stops before the fixes in 8.1.0. A scoped override selects
+8.1.0 for that parser. It also selects domutils 4.1.2 because css-select
+5.2.2 accepts only domutils 3, which has no patched release for
+GHSA-42h4-gpjh-8xhf and the five advisories published with it. That moves the
+parser's own dom-serializer, domhandler, domelementtype and entities copies to
+their matching majors. Revisit both overrides when the planner's dependency
+chain can resolve a patched version directly. Check the CommonJS parser
+under the pinned Node version and run the release eligibility fixtures.
+
+The lock also updates both semver lines to 5.7.3 and 7.8.6 within their
+declared ranges. All of these updates are confined to the development tree.
+Keep the moderate audit threshold and verify a clean install with and
+without dev dependencies when updating these pins.
+
 ## AJV advisory
 
 The same review found GitHub advisory `GHSA-2g4f-4pwh-qvx6` against the former
