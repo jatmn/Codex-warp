@@ -31,7 +31,7 @@ const policyPackage = read('tools/release-please-policy/package.json');
 const policyLock = read('tools/release-please-policy/package-lock.json');
 assert.equal(digest('tools/release-please-policy/config.schema.json'), tooling.releasePlease.configSchemaSha256);
 assert.equal(digest('tools/dist-manifest.schema.json'), tooling.dist.manifestSchemaSha256);
-assert.equal(tooling.releasePlease.version, '17.6.0');
+assert.equal(tooling.releasePlease.version, '17.13.1');
 assert.equal(tooling.dist.version, '0.32.0');
 assert.equal(policyPackage.dependencies.ajv, '8.20.0');
 assert.equal(policyPackage.dependencies['release-please'], undefined);

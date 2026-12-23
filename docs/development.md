@@ -147,6 +147,11 @@ request description becomes the commit body. Use the templates in
 [`AGENTS.md`](../AGENTS.md#commits) so the change lands in the
 correct changelog section.
 
+Use Bun 1.5.0 for documentation checks, Web UI harnesses, and `bun lint`.
+The source checks install the ESLint configuration dependencies from
+`tools/eslint/bun.lock` with lifecycle scripts disabled. Node still checks
+syntax and runs the same Pullfrog authorization code used on GitHub.
+
 Release-policy validation uses the exact Node patch recorded in
 `tools/release-tooling.json`. Install Node 24.20.0 before running the complete
 preflight; the isolated Release Please workspace installs only its committed
@@ -199,7 +204,7 @@ bash scripts/install-git-hooks.sh --base origin/<base-branch>
 
 The preflight runs every Linux CI check explicitly: `cargo update --workspace
 --locked`; `typos`; `scripts/source-checks.sh` (rustfmt, docs whitespace/prose,
-language policy, tracked JavaScript syntax, host ESLint for the Web UI pages,
+language policy, tracked JavaScript syntax, Bun lint with ESLint rules for the Web UI pages,
 chart and analytics harnesses, and crate-wide
 Clippy); `bash scripts/dylint.sh`; `cargo test
 --locked`; `cargo build --locked`; `RUSTDOCFLAGS='-D warnings' cargo doc
@@ -245,7 +250,7 @@ For changes that require full CI, the Linux job performs:
   `Cargo.toml`
 - `typos` spell check (`_typos.toml`)
 - `scripts/source-checks.sh` (rustfmt, docs whitespace and contraction
-  capitalization, language policy, tracked JavaScript syntax, host ESLint for
+  capitalization, language policy, tracked JavaScript syntax, Bun lint with ESLint rules for
   the Web UI pages, chart and analytics harnesses,
   crate-wide Clippy with `cargo clippy --locked --all-targets --all-features -- -D warnings`)
 - `cargo test --locked`

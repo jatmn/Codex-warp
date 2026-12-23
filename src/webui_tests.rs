@@ -2882,8 +2882,8 @@ fn analytics_filters_persist_for_the_browser_session_and_restore_safely() {
     assert!(early_restore < boot_dependencies && boot_dependencies < initial_poll);
 
     let source_checks = include_str!("../scripts/source-checks.sh");
-    assert!(source_checks.contains("node scripts/webui_analytics_filters_harness.js"));
-    assert!(source_checks.contains("node scripts/webui_analytics_chart_visibility_harness.js"));
+    assert!(source_checks.contains("bun scripts/webui_analytics_filters_harness.js"));
+    assert!(source_checks.contains("bun scripts/webui_analytics_chart_visibility_harness.js"));
 }
 
 #[test]

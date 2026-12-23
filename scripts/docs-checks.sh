@@ -31,10 +31,13 @@ if [ "$trailing_whitespace" -ne 0 ]; then
   fail=1
 fi
 
-if ! command -v node >/dev/null 2>&1; then
-  echo "docs-checks: node is required for docs prose checks" >&2
+if ! command -v bun >/dev/null 2>&1 || ! bun --no-install -e '
+  const pin = require("./tools/eslint/package.json").packageManager;
+  if (pin !== "bun@" + Bun.version) throw Error("Expected " + pin);
+'; then
+  echo "docs-checks: install the Bun version pinned in tools/eslint/package.json" >&2
   fail=1
-elif ! node scripts/docs_prose_check.js "${docs_files[@]}"; then
+elif ! bun scripts/docs_prose_check.js "${docs_files[@]}"; then
   fail=1
 fi
 
@@ -45,7 +48,7 @@ cp scripts/docs_prose_check.js "$prose_fixture/scripts/docs_prose_check.js"
 
 touch "$prose_fixture/docs/unsafe name.md"
 unsafe_status=0
-if (cd "$prose_fixture" && node scripts/docs_prose_check.js docs) >/dev/null 2>&1; then
+if (cd "$prose_fixture" && bun scripts/docs_prose_check.js docs) >/dev/null 2>&1; then
   unsafe_status=0
 else
   unsafe_status=$?
@@ -59,7 +62,7 @@ rm "$prose_fixture/docs/unsafe name.md"
 touch "$prose_fixture/targets/unsafe name.md"
 ln -s '../targets/unsafe name.md' "$prose_fixture/docs/safe.md"
 unsafe_status=0
-if (cd "$prose_fixture" && node scripts/docs_prose_check.js docs) >/dev/null 2>&1; then
+if (cd "$prose_fixture" && bun scripts/docs_prose_check.js docs) >/dev/null 2>&1; then
   unsafe_status=0
 else
   unsafe_status=$?
@@ -73,7 +76,7 @@ rm "$prose_fixture/docs/safe.md" "$prose_fixture/targets/unsafe name.md"
 printf "i'm lowercase\n" > "$prose_fixture/targets/content"
 ln -s ../targets/content "$prose_fixture/docs/guide.md"
 logical_status=0
-logical_output="$(cd "$prose_fixture" && node scripts/docs_prose_check.js docs 2>&1)" || logical_status=$?
+logical_output="$(cd "$prose_fixture" && bun scripts/docs_prose_check.js docs 2>&1)" || logical_status=$?
 if [ "$logical_status" -ne 1 ] || ! grep -Fq 'docs/guide.md:1:' <<< "$logical_output"; then
   echo "docs-checks: prose checker lost a safe logical Markdown path" >&2
   fail=1
@@ -83,7 +86,7 @@ mkdir -p "$prose_fixture/targets/manual"
 printf "i'm lowercase\n" > "$prose_fixture/targets/manual/page.md"
 ln -s ../targets/manual "$prose_fixture/docs/reference"
 logical_status=0
-logical_output="$(cd "$prose_fixture" && node scripts/docs_prose_check.js docs/reference 2>&1)" || logical_status=$?
+logical_output="$(cd "$prose_fixture" && bun scripts/docs_prose_check.js docs/reference 2>&1)" || logical_status=$?
 if [ "$logical_status" -ne 1 ] || ! grep -Fq 'docs/reference/page.md:1:' <<< "$logical_output"; then
   echo "docs-checks: prose checker lost a safe logical directory path" >&2
   fail=1
@@ -91,7 +94,7 @@ fi
 
 for probe in ".." "../docs" "/etc/passwd" "docs/../docs"; do
   probe_status=0
-  if (cd "$prose_fixture" && node scripts/docs_prose_check.js "$probe") >/dev/null 2>&1; then
+  if (cd "$prose_fixture" && bun scripts/docs_prose_check.js "$probe") >/dev/null 2>&1; then
     probe_status=0
   else
     probe_status=$?
@@ -106,7 +109,7 @@ mkdir -p "${prose_fixture}-evil"
 printf "i'm lowercase\n" > "${prose_fixture}-evil/secret.md"
 ln -s "${prose_fixture}-evil/secret.md" "$prose_fixture/docs/alias.md"
 prefix_status=0
-if (cd "$prose_fixture" && node scripts/docs_prose_check.js docs) >/dev/null 2>&1; then
+if (cd "$prose_fixture" && bun scripts/docs_prose_check.js docs) >/dev/null 2>&1; then
   prefix_status=0
 else
   prefix_status=$?
@@ -121,7 +124,7 @@ rm -rf "${prose_fixture}-evil"
 mkdir -p "$prose_fixture/..cache"
 printf "i'm lowercase\n" > "$prose_fixture/..cache/page.md"
 dotdot_status=0
-dotdot_output="$(cd "$prose_fixture" && node scripts/docs_prose_check.js ..cache 2>&1)" || dotdot_status=$?
+dotdot_output="$(cd "$prose_fixture" && bun scripts/docs_prose_check.js ..cache 2>&1)" || dotdot_status=$?
 if [ "$dotdot_status" -ne 1 ] || ! grep -Fq '..cache/page.md:1:' <<< "$dotdot_output"; then
   echo "docs-checks: prose checker rejected a safe ..cache documentation path" >&2
   fail=1
