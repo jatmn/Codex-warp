@@ -5,10 +5,10 @@
 # and a short list of release-control-plane and extensionless repo files.
 #
 # Invariant: forbidden-ecosystem markers are denied by basename before any
-# suffix/path allowlist is consulted, except for the exact, reviewed Node lock
+# suffix/path allowlist is consulted, except for the exact, reviewed npm and Bun lock
 # files used to validate release policy and to lint the Web UI. Suffix classes
 # that the tree only uses in specific names or directories are not opened
-# repo-wide (lockfiles are Cargo.lock plus those two Node locks; YAML is under
+# repo-wide (lockfiles are Cargo.lock plus those two JS locks; YAML is under
 # .github/; TOML is the existing application/config set plus two exact release
 # inputs).
 set -euo pipefail
@@ -84,7 +84,7 @@ is_tracked_toml() {
 is_host_eslint_file() {
   local path="$1"
   case "$path" in
-    tools/eslint/package.json | tools/eslint/package-lock.json)
+    tools/eslint/package.json | tools/eslint/bun.lock)
       return 0
       ;;
   esac
@@ -196,6 +196,9 @@ self_test() {
   expect_forbidden "package-lock.json"
   expect_forbidden "tools/package-lock.json"
   expect_forbidden "tools/eslint/nested/package-lock.json"
+  expect_forbidden "tools/eslint/package-lock.json"
+  expect_forbidden "tools/eslint/nested/bun.lock"
+  expect_forbidden "bun.lock"
   expect_forbidden "tools/eslint/extra.json"
   expect_forbidden "tools/release-please-policy/nested/package-lock.json"
   expect_forbidden "tools/release-please-policy/extra.mjs"
@@ -236,7 +239,7 @@ self_test() {
   expect_allowed "tools/recovery-recipes/nightly-nightly-20260830-abcdef123456.json"
   expect_allowed "tools/recovery-recipes/schemas/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json"
   expect_allowed "tools/eslint/package.json"
-  expect_allowed "tools/eslint/package-lock.json"
+  expect_allowed "tools/eslint/bun.lock"
   expect_allowed "tools/release-please-policy/package-lock.json"
   expect_allowed "tools/release-please-policy/validate-workflows.mjs"
   expect_allowed "tools/release-tooling.json"
