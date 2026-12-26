@@ -43,7 +43,7 @@ jobs:
       - name: Run Pullfrog
         if: steps.authorize.outputs.authorized == 'true'
         # The command helper reads the payload version from this pin's comment.
-        uses: pullfrog/pullfrog@e282ee34e2a3b721bc169437bbab61548d446919 # v0.1.188
+        uses: pullfrog/pullfrog@0db1fbd7218372e83ce897e44301b34d061925af # v0.1.198
         with:
           prompt: ${{ steps.authorize.outputs.payload }}
           model: openai/gpt-sol
@@ -84,7 +84,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
       - name: Review the pull request
         if: steps.authorize.outputs.authorized == 'true'
-        uses: pullfrog/pullfrog@e282ee34e2a3b721bc169437bbab61548d446919 # v0.1.188
+        uses: pullfrog/pullfrog@0db1fbd7218372e83ce897e44301b34d061925af # v0.1.198
         with:
           prompt: ${{ inputs.prompt }}
           push: disabled
